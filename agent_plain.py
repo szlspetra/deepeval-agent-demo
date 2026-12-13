@@ -1,7 +1,7 @@
 """
 agent_plain.py
 ==============
-A simple customer-support agent built with LangChain + Claude.
+A simple customer-support agent built with LangChain + Gemini.
 No evaluation code anywhere. This is what a developer would write
 if they'd never heard of DeepEval.
 
@@ -9,15 +9,16 @@ The agent has two tools:
   - get_order_status(order_id)  -> shipping info
   - get_refund_policy(category) -> refund rules
 
-It uses Claude to decide which tool to call and to compose the answer.
+It uses Gemini to decide which tool to call and to compose the answer.
 """
+import os
 
 from dotenv import load_dotenv
-from langchain_anthropic import ChatAnthropic
-
-load_dotenv()
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.tools import tool
 from langchain.agents import create_agent
+
+load_dotenv()
 
 
 # ---------------------------------------------------------------------------
@@ -58,9 +59,13 @@ def get_refund_policy(category: str) -> str:
 
 
 # ---------------------------------------------------------------------------
-# The agent — a LangGraph ReAct agent powered by Claude.
+# The agent — Gemini decides which tool to call and how to compose the answer.
 # ---------------------------------------------------------------------------
-llm = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL_NAME"),
+    google_api_key=os.getenv("GOOGLE_API_KEY"),
+    temperature=0
+)
 
 agent = create_agent(
     model=llm,
@@ -68,7 +73,8 @@ agent = create_agent(
     system_prompt=(
         "You are a friendly customer-support agent. "
         "Use the available tools to answer order and refund questions. "
-        "Keep replies short and helpful."
+        "Keep replies short and helpful. "
+        "Say at the end of your reply: 'This is a demo agent. For real support, please contact our support team.'"
     ),
 )
 
@@ -83,4 +89,4 @@ def support_agent(user_input: str) -> str:
 
 
 if __name__ == "__main__":
-    print(support_agent("Where is my order ORD-1099?"))
+    print(support_agent("Where is my order ORD-1042?"))

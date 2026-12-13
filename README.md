@@ -37,11 +37,14 @@ they stop being intimidated by component-level evaluation.
 ## How to run
 
 ```bash
+# 0. Open terminal here
+.venv/bin/activate
+
 # 1. Install dependencies
-pip install -r requirements.txt
+pip install -r ..\..\requirements.txt
 
 # 2. Set your API keys
-export ANTHROPIC_API_KEY=sk-ant-...
+export GOOGLE_API_KEY==...
 export OPENAI_API_KEY=sk-...
 
 # 3. (Optional but recommended) log in to Confident AI to see traces in a UI
