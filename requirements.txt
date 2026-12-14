@@ -9,3 +9,5 @@ langchain-google-genai
 google-genai
 pytest
 allure-pytest
+langchain-mcp-adapters
+mcp
