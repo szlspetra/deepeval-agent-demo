@@ -64,7 +64,8 @@ def get_refund_policy(category: str) -> str:
 llm = ChatGoogleGenerativeAI(
     model=os.getenv("GEMINI_MODEL_NAME"),
     google_api_key=os.getenv("GOOGLE_API_KEY"),
-    temperature=0
+    temperature=0,
+    max_retries=5
 )
 
 agent = create_agent(
@@ -85,7 +86,13 @@ agent = create_agent(
 def support_agent(user_input: str) -> str:
     """Run the agent on a user message and return the final reply."""
     result = agent.invoke({"messages": [{"role": "user", "content": user_input}]})
-    return result["messages"][-1].content
+    content = result["messages"][-1].content
+
+    # The agent's final reply may be a string or a list of dicts (e.g., if it includes tool calls).
+    return content if isinstance(content, str) else " ".join(
+        item if isinstance(item, str) else item.get("text", "")
+        for item in content
+)
 
 
 if __name__ == "__main__":

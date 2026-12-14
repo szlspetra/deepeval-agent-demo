@@ -19,12 +19,13 @@ without ever touching this file again.
 
 import asyncio
 import os
-
 import nest_asyncio
+
+from langchain_google_genai import ChatGoogleGenerativeAI
+
 nest_asyncio.apply()
 
 from dotenv import load_dotenv
-from langchain_anthropic import ChatAnthropic
 from langchain_mcp_adapters.client import MultiServerMCPClient
 
 load_dotenv()
@@ -76,8 +77,11 @@ def get_refund_policy(category: str) -> str:
 # ---------------------------------------------------------------------------
 # Same agent as agent_plain.py.
 # ---------------------------------------------------------------------------
-llm = ChatAnthropic(model="claude-sonnet-4-6", temperature=0)
-
+llm = ChatGoogleGenerativeAI(
+    model=os.getenv("GEMINI_MODEL_NAME"),
+    google_api_key=os.getenv("GOOGLE_API_KEY"),
+    temperature=0
+)
 # Load one extra tool from the MCP server at startup and merge it in.
 _mcp_tools = asyncio.run(
     MultiServerMCPClient({
