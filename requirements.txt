@@ -11,3 +11,4 @@ pytest
 allure-pytest
 langchain-mcp-adapters
 mcp
+plotly

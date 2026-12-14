@@ -121,7 +121,12 @@ def support_agent(user_input: str) -> str:
     ))
     reply = result["messages"][-1].content
     update_current_trace(output=reply)
-    return reply
+
+    # The agent's final reply may be a string or a list of dicts (e.g., if it includes tool calls).
+    return reply if isinstance(reply, str) else " ".join(
+        item if isinstance(item, str) else item.get("text", "")
+        for item in reply
+    )
 
 
 if __name__ == "__main__":

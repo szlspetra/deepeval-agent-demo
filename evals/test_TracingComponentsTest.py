@@ -7,7 +7,8 @@ from deepeval.dataset import EvaluationDataset, Golden
 from deepeval.metrics import TaskCompletionMetric, ToolCorrectnessMetric
 from deepeval.test_case import ToolCall
 from deepeval.tracing import observe, update_current_trace
-
+from report_generator import generate_report_from_json, clean_json_reports
+from deepeval.evaluate import DisplayConfig
 from agent_instrumented import support_agent as _support_agent
 
 # @observe have expected values and actual values
@@ -28,22 +29,33 @@ tool_correctness = ToolCorrectnessMetric()
 
 # Evaluation Dataset
 dataSet = EvaluationDataset(goldens= [
-    Golden(input = "Where is my order ORD-1042?",
-           expected_tools=[ToolCall(name="get_order_status")]),
+    Golden(
+        name="TC01 - Check order status",
+        input = "Where is my order ORD-1042?",
+        expected_tools=[ToolCall(name="get_order_status")]),
 
-    Golden(input = "What is refund policy for electronics?",
-           expected_tools=[ToolCall(name="get_refund_policy")])
+    Golden(
+        name="TC02 - Check refund policy",
+        input = "What is refund policy for electronics?",
+        expected_tools=[ToolCall(name="get_refund_policy")]
+    )
 ])
 
-
-from deepeval.evaluate import DisplayConfig
-
+clean_json_reports("reports")
 for golden in dataSet.evals_iterator(
     metrics=[task_completion, tool_correctness],
+    identifier="Agent_Evaluation-Task_Completion-Tool_Correctness",
     display_config=DisplayConfig(
-        file_output_dir="reports",
-        file_type="html"
+        file_output_dir="reports/tracing",
+        file_type="html",
+        results_folder="reports",
+        inspect_after_run=False
     )
 ):
     support_agent(golden.input)
 
+
+    generate_report_from_json(
+    results_folder="reports",
+    report_name="TracingComponents"
+    )

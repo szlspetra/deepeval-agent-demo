@@ -91,7 +91,7 @@ def support_agent(user_input: str) -> str:
     return content if isinstance(content, str) else " ".join(
         item if isinstance(item, str) else item.get("text", "")
         for item in content
-)
+    )
 
 
 if __name__ == "__main__":
