@@ -42,7 +42,7 @@ jobs:
           python -m evals.test_TaskCompletion
 
       - name: Upload evaluation reports
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: deepeval-report-${{ github.run_number }}
