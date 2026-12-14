@@ -40,22 +40,22 @@ dataSet = EvaluationDataset(goldens= [
         expected_tools=[ToolCall(name="get_refund_policy")]
     )
 ])
+if __name__ == "__main__":
 
-clean_json_reports("reports")
-for golden in dataSet.evals_iterator(
-    metrics=[task_completion, tool_correctness],
-    identifier="Agent_Evaluation-Task_Completion-Tool_Correctness",
-    display_config=DisplayConfig(
-        file_output_dir="reports/tracing",
-        file_type="html",
-        results_folder="reports",
-        inspect_after_run=False
-    )
-):
-    support_agent(golden.input)
+    clean_json_reports("reports")
 
+    for golden in dataSet.evals_iterator(
+        metrics=[task_completion, tool_correctness],
+            display_config=DisplayConfig(
+                results_folder="reports",
+                file_output_dir="reports",
+                file_type="html",
+                inspect_after_run=False
+            )
+    ):
+        support_agent(golden.input)
 
     generate_report_from_json(
-    results_folder="reports",
-    report_name="TracingComponents"
+        results_folder="reports",
+        report_name="TracingComponents"
     )
