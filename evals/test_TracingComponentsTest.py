@@ -10,7 +10,7 @@ from deepeval.tracing import observe, update_current_trace
 
 from agent_instrumented import support_agent as _support_agent
 
-#Trace have expected values and actual values
+# @observe have expected values and actual values
 @observe(name="support_agent")
 def support_agent(user_input: str) -> str:
     golden = get_current_golden()
@@ -22,10 +22,11 @@ def support_agent(user_input: str) -> str:
 
     return _support_agent( user_input )
 
+# Metrics
 task_completion = TaskCompletionMetric(threshold=0.7,model=os.getenv("GEMINI_MODEL_NAME"))
-
 tool_correctness = ToolCorrectnessMetric()
 
+# Evaluation Dataset
 dataSet = EvaluationDataset(goldens= [
     Golden(input = "Where is my order ORD-1042?",
            expected_tools=[ToolCall(name="get_order_status")]),
@@ -35,6 +36,14 @@ dataSet = EvaluationDataset(goldens= [
 ])
 
 
-for golden in dataSet.evals_iterator(metrics =[task_completion,tool_correctness]):
+from deepeval.evaluate import DisplayConfig
+
+for golden in dataSet.evals_iterator(
+    metrics=[task_completion, tool_correctness],
+    display_config=DisplayConfig(
+        file_output_dir="reports",
+        file_type="html"
+    )
+):
     support_agent(golden.input)
 

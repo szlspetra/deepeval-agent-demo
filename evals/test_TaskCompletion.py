@@ -20,7 +20,7 @@ evaluate(test_cases = [test_case],
              threshold=0.7,
              model = os.getenv("GEMINI_MODEL_NAME")
          )],
-        identifier = "Agent Evaluation",
+        identifier = "Agent Evaluation - Task Completion",
         display_config = DisplayConfig(
             file_output_dir="reports",
             file_type="html"

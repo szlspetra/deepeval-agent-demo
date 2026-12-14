@@ -40,6 +40,7 @@ jobs:
       - name: Run Task Completion test
         run: |
           python -m evals.test_TaskCompletion
+          python -m evals.test_TracingComponentsTest
 
       - name: Upload evaluation reports
         if: success()

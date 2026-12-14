@@ -75,7 +75,6 @@ agent = create_agent(
         "You are a friendly customer-support agent. "
         "Use the available tools to answer order and refund questions. "
         "Keep replies short and helpful. "
-        "Say at the end of your reply: 'This is a demo agent. For real support, please contact our support team.'"
     ),
 )
 

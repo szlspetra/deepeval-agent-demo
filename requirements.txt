@@ -7,3 +7,5 @@ openai
 python-dotenv
 langchain-google-genai
 google-genai
+pytest
+allure-pytest
