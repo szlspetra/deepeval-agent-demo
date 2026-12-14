@@ -22,10 +22,7 @@ def support_agent(user_input: str) -> str:
 
     return _support_agent( user_input )
 
-
-
-
-task_completion = TaskCompletionMetric(threshold=0.7,model="gpt-4o")
+task_completion = TaskCompletionMetric(threshold=0.7,model=os.getenv("GEMINI_MODEL_NAME"))
 
 tool_correctness = ToolCorrectnessMetric()
 
